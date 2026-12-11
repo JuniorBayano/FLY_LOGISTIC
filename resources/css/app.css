@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Couleurs tirées du logo Fly Logistics (bleu marine, orange, bleu ciel) */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-brand: #003a7c;
+  --color-brand-dark: #002a5c;
+  --color-brand-soft: #e5edf8;
+  --color-sky: #00a0e0;
+  --color-sky-soft: #e3f4fc;
+  --color-accent: #f88a00;
+  --color-accent-dark: #dc7a00;
+  --color-accent-soft: #fff1df;
+  --color-success: #0f7a4a;
+  --color-success-soft: #dcf5e8;
+  --color-danger: #c62828;
+  --color-danger-soft: #fde8e8;
+  --color-violet: #5b3fb0;
+  --color-violet-soft: #efeafd;
+  --color-page: #f2f6fb;
+  --color-line: #dde5f0;
+  --color-ink: #0f1e33;
+  --color-muted: #5b6b80;
+
+  --shadow-card: 0 1px 2px rgb(0 58 124 / 0.04), 0 4px 16px rgb(0 58 124 / 0.06);
+}
+
+body {
+  @apply bg-page font-sans text-ink antialiased;
+}
+
+/* 16px sur mobile pour éviter le zoom automatique d'iOS sur les champs */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Impression des étiquettes : seule la zone d'impression sort sur papier */
+@media print {
+  body {
+    background: #fff;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .zone-impression,
+  .zone-impression * {
+    visibility: visible;
+  }
+  .zone-impression {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+  }
+  .etiquette {
+    break-inside: avoid;
+  }
+}
